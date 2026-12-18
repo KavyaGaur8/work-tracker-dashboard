@@ -65,6 +65,13 @@ function updateStats() {
     item => item.status !== "done" && item.due === today
   );
 
+  console.table(dueToday.map(item => ({
+    id: item.id,
+    title: item.title,
+    status: item.status,
+    due: item.due
+  })));
+
   document.getElementById("totalJobs").textContent = allItems.length;
   document.getElementById("overdueJobs").textContent = overdue.length;
   document.getElementById("blockedJobs").textContent = blocked.length;

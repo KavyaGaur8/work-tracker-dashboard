@@ -1,58 +1,115 @@
-# Frontend assignment: "What do I do first?"
+# Workboard - Production Management Dashboard
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesigned production work tracker that helps teams identify urgent work, monitor deadlines, and understand task ownership without going through all 50 jobs individually.
 
-![The starting screen](docs/starting-screen.png)
+## Overview
 
-All names, clients and brands in this repo are made up.
+The original dashboard displayed every job with nearly equal visual importance, making overdue and blocked work difficult to identify.
 
-## Your task
+**Workboard** reorganizes the information into a clearer dashboard with priority indicators, summary cards, attention sections, and interactive filters.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## Key Design Questions
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+The dashboard is designed to answer three important questions within seconds:
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+1. **What needs attention right now?** - Highlights overdue, blocked, and urgent jobs.
+2. **What deadlines are coming up?** - Shows overdue and due-today work clearly.
+3. **Who is responsible?** - Displays assigned team members alongside client and brand information.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Features
 
-**Time:** about 5 hours in total. Take up to 5 days.
+- **Dashboard summary:** Total jobs, overdue jobs, blocked jobs, and jobs due today.
+- **Needs Attention section:** Highlights important work that requires immediate action.
+- **Interactive search:** Search jobs by title, client, and other relevant details.
+- **Filters:** Filter jobs by client, status, and priority.
+- **Sidebar navigation:** Quickly switch between All Work, Needs Attention, and Blocked.
+- **Team ownership:** Displays assigned team members for each job.
+- **Responsive design:** Layout adapts to desktop and mobile screens.
+- **Light and dark themes:** Switch between themes with a theme toggle.
+- **Three data states:** Supports normal, empty, and overloaded (5x) datasets.
 
-**AI tools are allowed.** Add a short note on how you used them.
+## Design Decisions
 
-## Run it
+| Original layout | Redesigned approach | Why |
+|---|---|---|
+| All jobs had similar visual weight | Added summary cards | Important numbers are visible immediately. |
+| Overdue and blocked jobs were mixed into the list | Added a Needs Attention section | Critical work becomes easier to identify. |
+| Client information was repeated in the table | Grouped client and brand details | Reduces visual clutter. |
+| All jobs appeared in one long list | Added search and filters | Makes finding specific work faster. |
+| Basic navigation | Added dedicated All Work, Needs Attention, and Blocked views | Helps users focus on relevant work. |
 
-No install needed. From this folder:
+## Technology Stack
 
-```bash
-python3 -m http.server 8000
-# or: npx serve .
-```
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON for data
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+No frameworks or additional package installations are required.
 
-## The data
+## Data Source
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+The dashboard reads the actual data from:
 
-You may add fields if your design needs them; say which and why.
+- `data/work-items.json` — Work items, statuses, priorities, owners, and due dates.
+- `data/people-and-clients.json` — Team member details, clients, and brands.
 
-## How to submit
+The dashboard uses the `today` value provided in the work-items JSON file for deadline calculations.
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+No additional data fields were required.
 
-## What we look at
+## Demo States
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+The application supports three different dataset states:
+
+- **Normal:** Original 50 work items.
+- **Empty:** No work items, with an appropriate empty-state message.
+- **Overloaded:** 5x the original dataset (250 work items).
+
+You can test the states using these URLs:
+
+| State | URL |
+|---|---|
+| Normal | `http://localhost:8000/` |
+| Empty | `http://localhost:8000/?state=empty` |
+| Overloaded | `http://localhost:8000/?state=overloaded` |
+
+## Run Locally
+
+No installation is needed.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/KavyaGaur8/work-tracker-dashboard.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd work-tracker-dashboard
+   ```
+
+3. Start a local server:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+4. Open `http://localhost:8000` in your browser.
+
+**Note:** Do not open `index.html` directly using `file://`, because the browser may block JSON data fetching.
+
+## AI Usage
+
+AI tools were used as development assistants for brainstorming the dashboard structure, understanding implementation concepts, generating and refining code, and debugging issues.
+
+The design decisions, code integration, and functionality were reviewed and tested during development.
+
+## Repository
+
+[GitHub — Workboard Dashboard](https://github.com/KavyaGaur8/work-tracker-dashboard)
+
+---
+
+**Built as a frontend internship assignment.**
